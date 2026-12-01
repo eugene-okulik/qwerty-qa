@@ -11,6 +11,6 @@ class Endpoint:
     def check_body_name(self, body):
         assert self.json["name"] == body["name"]
 
-    @allure.step("Check that Status code is incorrect")
+    @allure.step("Check that status code is correct")
     def check_status_code(self):
         assert self.response.status_code == 200

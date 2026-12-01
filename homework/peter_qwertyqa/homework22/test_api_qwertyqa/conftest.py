@@ -1,36 +1,46 @@
 import pytest
-from homework22.test_api_qwertyqa.endpoints.create_post import CreatePost
-from homework22.test_api_qwertyqa.endpoints.delete_post import DeletePost
-from homework22.test_api_qwertyqa.endpoints.get_post import GetPost
-from homework22.test_api_qwertyqa.endpoints.update_post import UpdatePost
+
+from homework22.test_api_qwertyqa.endpoints.create_object import CreateObject
+from homework22.test_api_qwertyqa.endpoints.delete_object import DeleteObject
+from homework22.test_api_qwertyqa.endpoints.get_object import GetObject
+from homework22.test_api_qwertyqa.endpoints.update_object import UpdateObject
 
 
 @pytest.fixture()
-def create_post_end():
-    return CreatePost()
+def create_object():
+    return CreateObject()
 
 
 @pytest.fixture()
-def update_post_end():
-    return UpdatePost()
+def update_object():
+    return UpdateObject()
 
 
 @pytest.fixture()
-def delete_post_end():
-    return DeletePost()
+def delete_object():
+    return DeleteObject()
 
 
 @pytest.fixture()
-def get_post_end():
-    return GetPost()
+def get_object():
+    return GetObject()
 
 
 @pytest.fixture()
-def new_object(create_post_end):
+def new_object(create_object, delete_object, get_object):
     body = {"name": "Test Object", "data": {"color": "black", "size": "big"}}
 
-    response = create_post_end.new_post(body)
-    return response.json()["id"]
+    response = create_object.create_new_object(body)
+    create_object.check_status_code()
+    object_id = response.json()["id"]
+
+    yield object_id
+    if (delete_object.response is None or
+            delete_object.response.status_code != 200):
+        get_object.get_in_object(object_id)
+
+        if get_object.response.status_code == 200:
+            delete_object.delete_object(object_id)
 
 
 @pytest.fixture(autouse=True)
