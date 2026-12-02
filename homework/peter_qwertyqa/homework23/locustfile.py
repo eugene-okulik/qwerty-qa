@@ -6,7 +6,8 @@ class ObjectUser(HttpUser):
     wait_time = between(1, 3)
 
     def create_object(self):
-        body = {"name": "Locust Object", "data": {"color": "black", "size": "big"}}
+        body = {"name": "Locust Object",
+                "data": {"color": "black", "size": "big"}}
 
         response = self.client.post("/object", json=body, name="POST /object")
 
@@ -25,7 +26,8 @@ class ObjectUser(HttpUser):
         self.ensure_object()
 
         if self.object_id is not None:
-            self.client.get(f"/object/{self.object_id}", name="GET /object/[id]")
+            self.client.get(f"/object/{self.object_id}",
+                            name="GET /object/[id]")
 
     @task(1)
     def put_object(self):
@@ -49,7 +51,9 @@ class ObjectUser(HttpUser):
             body = {"name": "Patched Locust Object"}
 
             self.client.patch(
-                f"/object/{self.object_id}", json=body, name="PATCH /object/[id]"
+                f"/object/{self.object_id}",
+                json=body,
+                name="PATCH /object/[id]"
             )
 
     @task(1)
@@ -66,4 +70,5 @@ class ObjectUser(HttpUser):
 
     def on_stop(self):
         if self.object_id is not None:
-            self.client.delete(f"/object/{self.object_id}", name="DELETE cleanup")
+            self.client.delete(f"/object/{self.object_id}",
+                               name="DELETE cleanup")
