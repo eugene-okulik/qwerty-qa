@@ -1,6 +1,7 @@
 import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
@@ -21,6 +22,8 @@ def test_form(driver):
     number = driver.find_element(By.ID, "userNumber")
     date = driver.find_element(By.CSS_SELECTOR, "#dateOfBirthInput")
     hobby = driver.find_element(By.ID, "hobbies-checkbox-3")
+    subject = driver.find_element(By.ID, "subjectsInput")
+    address = driver.find_element(By.ID, "currentAddress")
 
     first_name.send_keys("Ivan")
     last_name.send_keys("Ivanov")
@@ -37,6 +40,9 @@ def test_form(driver):
         ".react-datepicker__day--022:not(.react-datepicker__day--outside-month)",
     ).click()
     hobby.click()
+    address.send_keys("Pushkin Street")
+    subject.send_keys("English")
+    subject.send_keys(Keys.ENTER)
     state = driver.find_element(By.ID, "state")
     state.click()
     ncr = driver.find_element(By.CSS_SELECTOR, "#react-select-3-option-0")
@@ -50,5 +56,8 @@ def test_form(driver):
     result = WebDriverWait(driver, 50).until(
         EC.visibility_of_element_located((By.ID, "example-modal-sizes-title-lg"))
     )
+    rows = driver.find_elements(By.CSS_SELECTOR, ".table tbody tr")
+    for row in rows:
+        print(row.text)
 
     assert result.text == "Thanks for submitting the form"
